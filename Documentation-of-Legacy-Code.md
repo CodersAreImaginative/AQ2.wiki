@@ -1,6 +1,6 @@
 The below code is copied from the legacy AQ code:
 
- `Type
+` Type
      XYMapArray   = Array [1..320, 1..200] Of Byte;
      MapArray     = Array [1..64000] Of Byte;
      BitMapArray  = Array [1..16, 1..16] Of Byte;
