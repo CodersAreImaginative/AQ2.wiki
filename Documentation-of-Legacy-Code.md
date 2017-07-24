@@ -15,31 +15,31 @@
                       PenColour  : Byte;
                       BkGColour  : Byte;
 
-# Load proportional font into "Body". Initialise PenColour and BkGColour
+Load proportional font into "Body". Initialise PenColour and BkGColour
 
                       Constructor Init(fn : String);
 
-# Write (y1, y2) part of font - usable for vertical scrolling
+Write (y1, y2) part of font - usable for vertical scrolling
 
                       Procedure PtShadowWrite(x, y : Word; y1, y2 : Byte; S : String);  
                       Procedure PtShadowPlot(x, y : Word; y1, y2 : Byte; c : Char);
 
-# Depth / embossed writing with transparent background
+Depth / embossed writing with transparent background
 
                       Procedure WkShadowWrite(x, y : Word; S: String);    
                       Procedure WkShadowPlot(x, y : Word; c : Char);
 
-# Depth / embossed writing with enforced background color
+Depth / embossed writing with enforced background color
 
                       Procedure ShadowWrite(x, y : Word; S: String); 
                       Procedure ShadowPlot(x, y : Word; c : Char);
 
-# Transparent background
+Transparent background
 
                       Procedure SoftWrite(x, y : Word; S : String); 
                       Procedure SoftPlot(x, y : Word; c : Char);
 
-# Enforce background color
+Enforce background color
 
                       Procedure HardWrite(x, y : Word; S : String);  
                       Procedure HardPlot(x, y : Word; c : Char);
