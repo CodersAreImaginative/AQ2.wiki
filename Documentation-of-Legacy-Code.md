@@ -56,6 +56,8 @@ Enforce background color
 
                       KMap                      : Array [0..Pred(320*200 DIV 8)] Of Byte;
 
+The known map uses 1 bit per map tile to record whether the tile has been discovered by the present civilization.
+
                       Constructor Init(W, H : Word);
 
 Used in new games with W and H specifying the size of the map.
@@ -66,7 +68,7 @@ Used to load savegames with a handle passed to the file in question.
 
                       Procedure FlushKnownMap;
 
-Don't know why it would ever be relevant to "forget what is known".
+Presumably this is related to the paging that conserves space for the "known map".
 
                       Procedure LoadMap(id : LongInt);
                       Function AllocKnownMap : LongInt;
@@ -74,6 +76,9 @@ Don't know why it would ever be relevant to "forget what is known".
                       Procedure ClearKnownMap(id : LongInt);
                       Procedure MakeKnown(id : LongInt; x, y : Word);
                       Procedure MakeKnownCircle(id : LongInt; x, y : Word);
+
+MakeKnownCircle ensures that a number of tiles around an (x, y) coordinate pair is "discovered". Unfortunately, the civilisation to which it should be known seems to be implied.
+
                       Destructor Done;
                     End;
      ZMachine     = Object
@@ -127,7 +132,7 @@ The ZMachine is an attempt at saving a few kilobytes of memory by compressing ci
                                                                   Data    : Array [1..3] Of Word;
                                                                 End;
 
-This class implements a form of paging thus reducing the storage required to keep track of units from 24kb to 4kb at the cost of added complexity and reduced performance. A re-design will keep everything in memory and have more emphasis on compartmentalisation and exposing a usable interface to other game components.
+This class implements a form of paging thus reducing the storage required to keep track of units from 24kb to 4kb at the cost of added complexity and reduced performance. A re-design will keep everything in memory and have more emphasis on compartmentalisation and exposing a usable interface to other game components. Unused pages are stored in the temporary file "UNITINFO.($)", which is accessed through the umf filehandle.
 
                       MaxUsed    : Word;
 
