@@ -1,6 +1,6 @@
 The below code is copied from the legacy AQ code:
 
-`Type
+    Type
      XYMapArray   = Array [1..320, 1..200] Of Byte;
      MapArray     = Array [1..64000] Of Byte;
      BitMapArray  = Array [1..16, 1..16] Of Byte;
@@ -10,7 +10,7 @@ The below code is copied from the legacy AQ code:
                       x2, y2     : Word;
 
                       B          : Array [1..64000] Of Byte;
-                    End;`
+                    End;
      Writer       = Object
                       Body       : Array [0..255, 1..4, 1..5] Of Byte;
 
