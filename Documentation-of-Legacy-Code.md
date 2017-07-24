@@ -1,3 +1,4 @@
+
 `Type
      XYMapArray   = Array [1..320, 1..200] Of Byte;
      MapArray     = Array [1..64000] Of Byte;
@@ -15,34 +16,35 @@
                       PenColour  : Byte;
                       BkGColour  : Byte;
 
-Load proportional font into "Body". Initialise PenColour and BkGColour
-
                       Constructor Init(fn : String);
 
-Write (y1, y2) part of font - usable for vertical scrolling
+Load proportional font into "Body". Initialise PenColour and BkGColour
 
                       Procedure PtShadowWrite(x, y : Word; y1, y2 : Byte; S : String);  
                       Procedure PtShadowPlot(x, y : Word; y1, y2 : Byte; c : Char);
 
-Depth / embossed writing with transparent background
+Write (y1, y2) part of font - usable for vertical scrolling
 
                       Procedure WkShadowWrite(x, y : Word; S: String);    
                       Procedure WkShadowPlot(x, y : Word; c : Char);
 
-Depth / embossed writing with enforced background color
+Depth / embossed writing with transparent background
 
                       Procedure ShadowWrite(x, y : Word; S: String); 
                       Procedure ShadowPlot(x, y : Word; c : Char);
 
-Transparent background
+Depth / embossed writing with enforced background color
 
                       Procedure SoftWrite(x, y : Word; S : String); 
                       Procedure SoftPlot(x, y : Word; c : Char);
 
-Enforce background color
+Transparent background
 
                       Procedure HardWrite(x, y : Word; S : String);  
                       Procedure HardPlot(x, y : Word; c : Char);
+
+Enforce background color
+
                     End;
      KnownManager = Object
                       KnownMapSizeInBytes       : Word;
@@ -55,8 +57,17 @@ Enforce background color
                       KMap                      : Array [0..Pred(320*200 DIV 8)] Of Byte;
 
                       Constructor Init(W, H : Word);
+
+Used in new games with W and H specifying the size of the map.
+
                       Constructor Load(Var src : File);
+
+Used to load savegames with a handle passed to the file in question.
+
                       Procedure FlushKnownMap;
+
+Don't know why it would ever be relevant to "forget what is known".
+
                       Procedure LoadMap(id : LongInt);
                       Function AllocKnownMap : LongInt;
                       Function IsKnown(id : LongInt; x, y : Word) : Boolean;
@@ -66,6 +77,9 @@ Enforce background color
                       Destructor Done;
                     End;
      ZMachine     = Object
+
+The ZMachine is an attempt at saving a few kilobytes of memory by compressing city names to only use 4 instead of 8 bits per character. The added complexity saves roughly 4kb. This functionality will not be reproduced.
+
                       Tab      : String [15];
                       Tab2     : String [15];
 
@@ -168,23 +182,53 @@ Enforce background color
                     End;
      ResTrans     = Object
                       OutR, InR       : Byte;
+
+Indices to Input and Output resources.
+
                       ImpReq          : Word;
+
+Index to the Improvement required to perform this resource transformation.
+
                       ProdReq         : Word;
+
+Not sure what ProdReq refers to.
+
                       Ratio           : Byte;
 
+Clearly the ratio between InR and OutR. Presumably number of InR to produce one unit of OutR.
+
                       Constructor Init(Var src : Text);
+
+Loads the data from a textfile.
+
                     End;
      ResReq       = Object
                       Pr              : Byte;
+
+Index to desired "production" (i.e. improvement or unit).
+
                       Re              : Byte;
+
+Index to required resource type.
+
                       Amount          : Byte;
+
+Amount of resources required.
 
                       Constructor Init(Var src : Text);
                     End;
      AdvReq       = Object
                       Pr              : Byte;
+
+Index to desired "production" (i.e. improvement or unit).
+
                       Ad              : Word;
+
+Index to required advance.
+
                       ScoreReq        : Word;
+
+Some kind of score requirement? Not sure.
 
                       Constructor Init(Var src : Text);
                     End;
@@ -195,6 +239,8 @@ Enforce background color
 
                       ITR,
                       ActionCaps      : Byte;
+
+ActionCaps should definitely be replaced by methods as object-internal logic should not be exposed.
 
                       { Coding of ActionCaps:
                           0-May Irrigate       <\
@@ -226,6 +272,8 @@ Enforce background color
                     End;
      SimpleTile   = Object
                       BitMap          : BitMapArray;
+
+# Simpletile does not seem to be used directly but is instead "inherited" by city and (terrain)tile
 
                       Constructor Init(Var gfx : File);
                       Procedure Display(sx, sy : Word);
