@@ -127,6 +127,8 @@ The ZMachine is an attempt at saving a few kilobytes of memory by compressing ci
                                                                   Data    : Array [1..3] Of Word;
                                                                 End;
 
+This class implements a form of paging thus reducing the storage required to keep track of units from 24kb to 4kb at the cost of added complexity and reduced performance. A re-design will keep everything in memory and have more emphasis on compartmentalisation and exposing a usable interface to other game components.
+
                       MaxUsed    : Word;
 
                       CurrentBlId: LongInt;
